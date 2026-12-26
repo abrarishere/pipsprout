@@ -1,0 +1,228 @@
+.memory-screen {
+  --memory-base: #f6efe4;
+  --memory-accent: #6c5346;
+  --memory-lit: #f4b183;
+  --memory-correct: #8fd1a6;
+  --memory-wrong: #f29ca3;
+  --memory-board-size: min(680px, calc(100vw - 48px), calc(100dvh - 188px));
+  display: flex;
+  width: min(820px, calc(100% - 32px));
+  min-height: calc(100dvh - 76px);
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 0 10px;
+}
+
+.memory-screen .activity-heading {
+  width: 100%;
+  margin-bottom: 8px;
+}
+
+.memory-hud-row {
+  display: flex;
+  width: var(--memory-board-size);
+  max-width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+
+.memory-level {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 0;
+  padding: 4px 10px;
+  border-radius: 12px;
+  background: var(--bg-e9effa);
+  color: var(--fg-48443e);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.memory-level strong {
+  color: var(--fg-48443e);
+  font-size: clamp(22px, 3vw, 30px);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.memory-sound-button {
+  min-height: 36px;
+  padding: 5px 10px;
+  border-radius: 12px;
+  background: var(--bg-f6efe4);
+  border-color: var(--bd-e4d8c5);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.memory-lives {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 12px;
+  background: var(--bg-fdebe0);
+}
+
+.memory-life {
+  color: var(--fg-e27d86);
+  font-family: "Segoe UI Symbol", sans-serif;
+  font-size: 22px;
+  line-height: 1;
+  transition: color 0.12s ease, opacity 0.12s ease;
+}
+
+.memory-life.is-lost {
+  color: var(--fg-dfd3c0);
+  opacity: 0.75;
+}
+
+.memory-board-frame {
+  display: grid;
+  width: var(--memory-board-size);
+  max-width: 100%;
+  aspect-ratio: 1;
+  place-items: center;
+  padding: clamp(6px, 0.8vw, 10px);
+  border: 1px solid var(--bd-e6dccb);
+  border-radius: 18px;
+  background: var(--bg-fdf9f2);
+}
+
+.memory-grid {
+  display: grid;
+  width: 100%;
+  height: 100%;
+  grid-auto-rows: minmax(0, 1fr);
+  gap: clamp(4px, 0.7vw, 7px);
+}
+
+.memory-tile {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  overflow: visible;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-user-drag: none;
+  touch-action: none;
+  border: 1px solid var(--bd-dfd3c0);
+  border-radius: clamp(5px, 0.65vw, 9px);
+  background: var(--memory-base);
+  cursor: pointer;
+}
+
+.memory-tile:disabled {
+  cursor: default;
+}
+
+.memory-tile.is-lit {
+  border-color: var(--bd-e39864);
+  background: var(--memory-lit);
+}
+
+.memory-tile.is-correct {
+  border-color: var(--bd-69b885);
+  background: var(--memory-correct);
+}
+
+.memory-tile.is-wrong {
+  border-color: var(--bd-dc7c84);
+  border-width: 2px;
+  background: var(--memory-wrong);
+}
+
+.memory-tile.is-wrong::before {
+  position: absolute;
+  inset: 24%;
+  box-sizing: border-box;
+  border: 2px solid var(--bd-6c5346);
+  border-radius: 50%;
+  content: "";
+  pointer-events: none;
+}
+
+.memory-tile.is-missed {
+  border-color: var(--bd-e39864);
+  background: var(--memory-lit);
+}
+
+.memory-tile:focus-visible {
+  outline: 2px solid var(--bd-8c7d65);
+  outline-offset: 2px;
+}
+
+.memory-actions {
+  display: flex;
+  grid-column: 3;
+  min-width: 0;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  margin: 0;
+}
+
+.memory-result {
+  margin: 0;
+  padding: 4px 10px;
+  border-radius: 10px;
+  background: var(--bg-e6f4ea);
+  color: var(--fg-48443e);
+  font-size: 12px;
+  font-weight: 700;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.memory-result:empty {
+  display: none;
+}
+
+.memory-screen .activity-heading {
+  grid-template-columns: auto minmax(0, 1fr) auto;
+}
+
+.memory-screen .activity-heading > .memory-actions {
+  grid-column: 3;
+}
+
+.memory-actions .primary-button {
+  min-height: 38px;
+  padding: 7px 13px;
+  border-radius: 12px;
+  background: var(--bg-9eb8f7);
+  color: var(--fg-3a4254);
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.memory-actions .primary-button:hover {
+  background: var(--bg-8aa8f2);
+}
+
+@media (max-width: 560px) {
+  .memory-screen {
+    --memory-board-size: min(680px, calc(100vw - 36px), calc(100dvh - 172px));
+    width: calc(100% - 20px);
+    min-height: calc(100dvh - 64px);
+    padding: 4px 0 8px;
+  }
+
+  .memory-screen .activity-heading {
+    margin-bottom: 6px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .memory-tile,
+  .memory-life,
+  .memory-board-frame {
+    animation: none;
+    transition: none;
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "name": "pipsprout-desktop",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "description": "Lightweight Tauri desktop application for offline learning",
+  "scripts": {
+    "tauri": "tauri",
+    "dev": "tauri dev",
+    "build": "tauri build",
+    "android:install": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/install-android.ps1",
+    "android:apks": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/build-apks.ps1",
+    "frontend:dev": "vite --host 0.0.0.0",
+    "frontend:build": "vite build"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.9.4",
+    "vite": "^8.4.4"
+  }
+}

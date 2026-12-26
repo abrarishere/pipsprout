@@ -1,0 +1,349 @@
+body {
+  font-family: "Segoe UI", "Aptos", system-ui, sans-serif;
+  background: var(--page);
+}
+.home-screen {
+  width: min(1000px, calc(100% - 42px));
+  min-height: calc(100dvh - 78px);
+  justify-content: center;
+  padding: 20px 0 32px;
+}
+.brand::before {
+  display: none;
+}
+.activity-grid {
+  gap: 13px;
+}
+.activity-card {
+  --card-accent: #e79b68;
+  --card-wash: #242a38;
+  min-height: 154px;
+  grid-template-rows: auto 1fr;
+  align-items: end;
+  padding: 15px 17px;
+  border: 1px solid color-mix(in srgb, var(--card-accent) 34%, #353d50);
+  border-radius: 12px;
+  background: linear-gradient(135deg, #242a38 0%, #202635 100%);
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.035), 0 4px 0 #111722, 0 10px 24px rgba(0, 0, 0, 0.17);
+}
+.activity-card::before {
+  top: auto;
+  right: 9px;
+  bottom: 9px;
+  width: 36px;
+  height: 36px;
+  border: 2px solid color-mix(in srgb, var(--card-accent) 30%, transparent);
+  border-radius: 5px;
+  opacity: 0.7;
+}
+.activity-card::after {
+  position: absolute;
+  right: 20px;
+  bottom: 20px;
+  width: 14px;
+  height: 14px;
+  border: 2px solid color-mix(in srgb, var(--card-accent) 58%, transparent);
+  border-radius: 2px;
+  content: "";
+}
+.activity-card:hover {
+  transform: translateY(-3px);
+  border-color: color-mix(in srgb, var(--card-accent) 72%, #353d50);
+  background: linear-gradient(135deg, #2a3141, #232a39);
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.05), 0 5px 0 #111722, 0 15px 26px rgba(0, 0, 0, 0.24);
+}
+.activity-card:active {
+  transform: translateY(1px);
+  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.2), 0 2px 0 #111722;
+}
+.card-letters {
+  --card-accent: #d99468;
+}
+.card-numbers {
+  --card-accent: #61baa5;
+}
+.card-urdu {
+  --card-accent: #a493dd;
+}
+.card-memory {
+  --card-accent: #78a5ed;
+}
+.card-tetris {
+  --card-accent: #dc8094;
+}
+.card-index {
+  position: relative;
+  z-index: 1;
+  grid-column: 1 / -1;
+  grid-row: 1;
+  margin-bottom: auto;
+  color: color-mix(in srgb, var(--card-accent) 76%, #aab2c4);
+  font: 700 10px / 1.2 "Consolas", "Cascadia Mono", monospace;
+  letter-spacing: 0.15em;
+}
+.card-copy {
+  grid-column: 1;
+  grid-row: 2;
+}
+.card-title {
+  color: #e5e9f2;
+  font: 650 15px / 1.2 "Segoe UI", "Aptos", system-ui, sans-serif;
+  letter-spacing: 0.015em;
+}
+.topbar {
+  height: calc(68px + env(safe-area-inset-top, 0px));
+}
+.brand {
+  color: #e0e5ef;
+  font-size: 17px;
+}
+.brand::before {
+  border-radius: 4px;
+  box-shadow: 2px 2px 0 #111722;
+}
+.parent-button {
+  border-color: #353d50;
+  background: #202635;
+  color: #b6bfd0;
+  box-shadow: 0 2px 0 #131925;
+}
+.parent-button:hover {
+  border-color: #505c73;
+  background: #252c3c;
+}
+.home-button,
+.secondary-button {
+  border-color: #384155;
+  background: #272e3e;
+  color: #c8d0df;
+  box-shadow: 0 3px 0 #151b28;
+}
+.home-button:hover,
+.secondary-button:hover {
+  background: #30394b;
+}
+.primary-button {
+  background: #d88962;
+  color: #171b24;
+  box-shadow: 0 3px 0 #92593d, 0 8px 16px rgba(216, 137, 98, 0.14);
+}
+.primary-button:hover {
+  background: #e69a72;
+}
+.activity-heading h1,
+.dashboard-heading h1 {
+  color: var(--text);
+}
+.flashcards-card,
+.memory-board-frame,
+.tetris-stage {
+  border: 1px solid #353d50;
+  background: linear-gradient(145deg, #202635, #1c2230);
+  box-shadow: 0 4px 0 #111722, 0 16px 36px rgba(0, 0, 0, 0.18);
+}
+.flashcards-card::before {
+  border-color: rgba(202, 169, 130, 0.13);
+}
+.flashcards-stage {
+  color: #f0d4a7;
+}
+.flashcards-pause {
+  border-color: #3b455b;
+  background: #2a3141;
+  color: #e3e8f1;
+}
+.memory-screen {
+  --memory-base: #2a3141;
+  --memory-accent: #aeb8ca;
+  --memory-lit: #d5a75e;
+  --memory-correct: #62b49a;
+  --memory-wrong: #d97883;
+}
+.memory-board-frame {
+  border-radius: 15px;
+}
+.memory-tile {
+  border: 1px solid #414c62;
+  border-radius: clamp(4px, 0.55vw, 7px);
+  background: linear-gradient(145deg, #30394b, #262e3d);
+  box-shadow: inset 0 -3px rgba(0, 0, 0, 0.16), 0 2px 4px rgba(0, 0, 0, 0.12);
+}
+.memory-tile.is-lit {
+  border-color: #edc274;
+  background: #b88942;
+  box-shadow: 0 0 17px rgba(237, 194, 116, 0.34);
+}
+.memory-tile.is-correct {
+  border-color: #80d2b8;
+  background: #438772;
+  box-shadow: 0 0 16px rgba(128, 210, 184, 0.28);
+}
+.memory-tile.is-wrong {
+  border-color: #ea8b96;
+  background: #9b505d;
+}
+.memory-level,
+.memory-lives {
+  border: 1px solid #353e52;
+  background: #252c3c;
+  color: #cbd3e1;
+}
+.tetris-stage {
+  padding: 10px;
+}
+.tetris-board {
+  border: 2px solid #455067;
+  border-radius: 8px;
+  background: #1a2030;
+  box-shadow: 0 5px 16px rgba(0, 0, 0, 0.26);
+}
+.tetris-pill {
+  border-color: #394258;
+  color: #e1e6f0;
+}
+.tetris-pill-score {
+  background: #24372f;
+}
+.tetris-pill-level {
+  background: #27344b;
+}
+.tetris-pill-lines {
+  background: #3c3028;
+}
+.tetris-next {
+  border-color: #384155;
+  background: #242b3b;
+  color: #d4dae6;
+}
+.tetris-next canvas {
+  background: #1b2130;
+}
+.tetris-control {
+  border-color: #3c465d;
+  background: #282f40;
+  color: #e1e6ef;
+  box-shadow: 0 3px 0 #141a27;
+}
+.tetris-control:not(:disabled):hover {
+  background: #333c50;
+}
+.tetris-drop-control {
+  border-color: #526d98;
+  background: #29374c;
+  color: #c4d5f2;
+}
+.dashboard-card {
+  border-color: #343d51;
+  background: linear-gradient(145deg, #202635, #1d2331);
+}
+.dashboard-heading h1,
+.dashboard-card h2 {
+  color: #e3e8f1;
+}
+.dashboard-heading {
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  gap: 10px;
+}
+.settings-dialog {
+  border: 1px solid #3b455a;
+  outline: none;
+  background: #202635;
+  color: #e2e7f0;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.48);
+}
+.settings-dialog::backdrop {
+  background: rgba(7, 10, 17, 0.72);
+  backdrop-filter: blur(6px);
+}
+.settings-form h2 {
+  color: #e7ebf3;
+}
+.setting-field > span {
+  color: #dce2ed;
+}
+.setting-field select,
+.setting-field input {
+  border-color: #3c465a;
+  background: #171d2a;
+  color: #e7ebf3;
+}
+.close-button {
+  background: #2b3243;
+  color: #dce2ed;
+}
+.lock-dialog {
+  width: min(420px, calc(100% - 30px));
+}
+.lock-dialog .settings-form {
+  gap: 11px;
+  padding: 30px;
+}
+.lock-dialog h2 {
+  margin: 0;
+  font-size: 25px;
+  line-height: 1.2;
+}
+.lock-mark {
+  display: grid;
+  width: 88px;
+  height: 34px;
+  place-items: center;
+  border: 1px solid #a77c47;
+  border-radius: 5px;
+  background: #392f24;
+  color: #e9c17d;
+  font: 700 11px "Consolas", monospace;
+  letter-spacing: 0.18em;
+}
+.parent-pin-dialog .settings-form {
+  gap: 13px;
+}
+.app-error {
+  border-color: #704149;
+  background: #35242b;
+  color: #f1b3bb;
+}
+@media (max-width: 760px) {
+  .home-screen {
+    justify-content: flex-start;
+    padding-top: 22px;
+  }
+  .activity-card {
+    min-height: 134px;
+  }
+  .dashboard-heading {
+    grid-template-columns: 70px minmax(0, 1fr) auto;
+    grid-template-rows: auto auto;
+    gap: 8px;
+  }
+  .dashboard-heading > div {
+    grid-column: 2 / 4;
+    grid-row: 1;
+  }
+}
+@media (max-width: 560px) {
+  .activity-grid {
+    gap: 10px;
+  }
+  .activity-card {
+    min-height: 126px;
+    padding: 13px;
+  }
+  .card-title {
+    font-size: 14px;
+  }
+  .topbar {
+    height: calc(62px + env(safe-area-inset-top, 0px));
+  }
+  .brand {
+    font-size: 14px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .activity-card,
+  .memory-tile,
+  .tetris-control {
+    transition: none;
+  }
+}
+

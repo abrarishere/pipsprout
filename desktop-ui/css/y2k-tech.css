@@ -1,0 +1,914 @@
+:root {
+  color-scheme: dark;
+  --page: #080f1c;
+  --surface: #111d2d;
+  --text: #eef5fc;
+  --muted: #9aacc0;
+  --border: rgba(165, 192, 219, 0.2);
+  --accent: #35bdfa;
+  --accent-dark: #1688c4;
+  --focus: #58d5ff;
+  --glass: rgba(15, 28, 44, 0.88);
+  --glass-border: rgba(172, 207, 235, 0.24);
+  --button-soft: rgba(85, 133, 176, 0.13);
+  --overlay: rgba(3, 8, 15, 0.75);
+  --canvas-bg: #091522;
+  --canvas-grid: rgba(104, 172, 218, 0.13);
+  --canvas-veil: rgba(8, 15, 28, 0.88);
+  --canvas-flash: #24415b;
+  --lime: #c4f36b;
+  --lime-ink: #26360c;
+  --ambient-blue: rgba(34, 153, 221, 0.13);
+  --ambient-lime: rgba(180, 230, 83, 0.045);
+  --ink-soft: #c6d6e5;
+  --panel: linear-gradient(150deg, rgba(238, 247, 255, 0.055), transparent 38%), var(--glass);
+  --panel-shadow: inset 0 1px rgba(255, 255, 255, 0.08), 0 12px 32px rgba(0, 0, 0, 0.2);
+  --control: linear-gradient(145deg, #1b3046, #132438);
+  --control-hover: linear-gradient(145deg, #24425e, #172d43);
+}
+
+:root[data-theme="meadow"] {
+  color-scheme: light;
+  --page: #edf3f7;
+  --surface: #f8fbfd;
+  --text: #16283a;
+  --muted: #536c81;
+  --border: rgba(35, 64, 88, 0.18);
+  --accent: #0879b3;
+  --accent-dark: #075b89;
+  --focus: #087fba;
+  --glass: rgba(249, 252, 254, 0.91);
+  --glass-border: rgba(45, 89, 120, 0.2);
+  --button-soft: rgba(47, 103, 145, 0.08);
+  --overlay: rgba(14, 30, 45, 0.54);
+  --canvas-bg: #e8f0f5;
+  --canvas-grid: rgba(43, 99, 139, 0.13);
+  --canvas-veil: rgba(237, 244, 248, 0.9);
+  --canvas-flash: #d2e6f1;
+  --lime: #597c14;
+  --lime-ink: #fff;
+  --ambient-blue: rgba(49, 148, 196, 0.1);
+  --ambient-lime: rgba(157, 194, 74, 0.055);
+  --ink-soft: #304e67;
+  --panel: linear-gradient(150deg, rgba(255, 255, 255, 0.78), transparent 52%), var(--glass);
+  --panel-shadow: inset 0 1px rgba(255, 255, 255, 0.92), 0 12px 30px rgba(29, 57, 78, 0.09);
+  --control: linear-gradient(145deg, #fff, #e9f1f6);
+  --control-hover: linear-gradient(145deg, #fff, #deebf3);
+}
+
+body {
+  min-height: 100dvh;
+  color: var(--text);
+  font-family: "Bahnschrift", "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
+  background:
+    repeating-linear-gradient(0deg, transparent 0 5px, rgba(128, 168, 199, 0.018) 5px 6px),
+    radial-gradient(ellipse at 10% -12%, var(--ambient-blue), transparent 43%),
+    radial-gradient(ellipse at 96% 26%, var(--ambient-lime), transparent 35%),
+    var(--page);
+}
+
+.app-shell {
+  position: relative;
+  isolation: isolate;
+  border: 0;
+}
+
+.topbar {
+  position: relative;
+  width: min(1180px, calc(100% - 48px));
+  height: calc(76px + env(safe-area-inset-top, 0px));
+  border-bottom: 1px solid var(--border);
+}
+
+.brand {
+  color: var(--text);
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: 0.085em;
+  text-transform: uppercase;
+}
+
+.brand::before {
+  display: none;
+}
+
+.topbar-tools {
+  gap: 12px;
+}
+
+.parent-button {
+  min-height: 40px;
+  border-radius: 10px;
+  font-size: 13px;
+  letter-spacing: 0.015em;
+}
+
+.parent-button,
+.home-button,
+.secondary-button,
+.close-button,
+.flashcards-settings {
+  border: 1px solid var(--border);
+  background: var(--control);
+  color: var(--text);
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.1), 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.parent-button:hover,
+.home-button:hover,
+.secondary-button:hover,
+.close-button:hover {
+  border-color: color-mix(in srgb, var(--accent) 58%, var(--border));
+  background: var(--control-hover);
+  color: var(--text);
+}
+
+.primary-button {
+  border: 1px solid color-mix(in srgb, var(--accent) 70%, white);
+  background: linear-gradient(140deg, color-mix(in srgb, var(--accent) 42%, white), var(--accent) 65%, var(--accent-dark));
+  color: #071522;
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.64), 0 5px 16px color-mix(in srgb, var(--accent) 16%, transparent);
+  font-weight: 800;
+}
+
+.primary-button:hover {
+  background: linear-gradient(140deg, color-mix(in srgb, var(--accent) 26%, white), var(--accent) 68%, var(--accent-dark));
+  color: #071522;
+}
+
+.home-screen {
+  width: min(1240px, calc(100% - 56px));
+  height: calc(100dvh - 76px - env(safe-area-inset-top, 0px));
+  min-height: 0;
+  justify-content: stretch;
+  padding: clamp(18px, 3vh, 34px) 0;
+}
+
+.activity-grid {
+  flex: 1;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: clamp(12px, 1.6vw, 20px);
+}
+
+.activity-card {
+  --card-accent: #35bdfa;
+  position: relative;
+  min-height: 0;
+  grid-column: span 2;
+  grid-template-rows: 1fr auto;
+  padding: 17px 18px;
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  background: var(--panel);
+  box-shadow: var(--panel-shadow);
+}
+
+.activity-card:nth-child(n + 4) {
+  grid-column: span 2;
+}
+
+.activity-card::before {
+  top: 0;
+  right: auto;
+  bottom: auto;
+  left: 18px;
+  width: 34px;
+  height: 2px;
+  border: 0;
+  border-radius: 0 0 2px 2px;
+  background: var(--card-accent);
+  opacity: 0.9;
+}
+
+.activity-card::after {
+  content: none;
+}
+
+.activity-card:hover {
+  border-color: color-mix(in srgb, var(--card-accent) 54%, var(--border));
+  background: color-mix(in srgb, var(--surface) 92%, var(--card-accent));
+  box-shadow: var(--panel-shadow), 0 0 0 1px color-mix(in srgb, var(--card-accent) 10%, transparent);
+}
+
+.activity-card:active {
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.08), 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.card-letters {
+  --card-accent: #35bdfa;
+}
+
+.card-numbers {
+  --card-accent: var(--lime);
+}
+
+.card-urdu {
+  --card-accent: #7d9ff0;
+}
+
+.card-memory {
+  --card-accent: var(--lime);
+}
+
+.card-tetris {
+  --card-accent: #35bdfa;
+}
+
+.card-puzzle {
+  --card-accent: #82a7f5;
+}
+
+.card-index {
+  align-self: start;
+  margin: 2px 0 0;
+  color: var(--card-accent);
+  font: 700 10px / 1.2 "Cascadia Code", "Consolas", monospace;
+  letter-spacing: 0.14em;
+}
+
+.card-copy {
+  align-self: end;
+}
+
+.card-title {
+  color: var(--text);
+  font: 650 16px / 1.3 "Bahnschrift", "Segoe UI", system-ui, sans-serif;
+  letter-spacing: 0.005em;
+}
+
+.activity-heading,
+.dashboard-heading {
+  margin-bottom: 18px;
+}
+
+.dashboard-heading {
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 18px;
+  margin-bottom: 24px;
+}
+
+.dashboard-heading>div {
+  grid-column: 2;
+  text-align: left;
+}
+
+.dashboard-heading h1 {
+  font-size: clamp(26px, 3.4vw, 36px);
+}
+
+.dashboard-card h2 {
+  color: var(--text);
+}
+
+.backup-card {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(320px, 1.2fr);
+  align-items: center;
+  gap: 28px;
+  padding: clamp(22px, 4vw, 36px);
+}
+
+.backup-card h2 {
+  font-size: 21px;
+}
+
+.backup-card .card-caption {
+  max-width: 34ch;
+  margin-top: 8px;
+  line-height: 1.55;
+}
+
+.backup-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.backup-actions .secondary-button {
+  min-height: 58px;
+  padding: 12px 15px;
+  border-radius: 12px;
+  font-size: 14px;
+  line-height: 1.35;
+  text-align: center;
+  white-space: normal;
+}
+
+.lock-mark {
+  border-color: var(--glass-border);
+  background: var(--button-soft);
+  color: var(--accent);
+}
+
+.activity-heading h1,
+.dashboard-heading h1 {
+  color: var(--text);
+  font-family: "Bahnschrift", "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
+  letter-spacing: 0.015em;
+}
+
+.flashcards-card,
+.memory-board-frame,
+.tetris-stage,
+.sliding-puzzle-frame,
+.dashboard-card {
+  border: 1px solid var(--glass-border);
+  background: var(--panel);
+  box-shadow: var(--panel-shadow);
+}
+
+.sliding-puzzle-frame {
+  border-radius: 20px;
+}
+
+.sliding-puzzle-stat {
+  min-height: 42px;
+  padding: 7px 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+}
+
+.flashcards-card {
+  border-radius: 22px;
+}
+
+.flashcards-card::before {
+  content: none;
+}
+
+.flashcards-stage {
+  color: color-mix(in srgb, var(--accent) 72%, var(--text));
+  text-shadow: 0 0 24px color-mix(in srgb, var(--accent) 12%, transparent);
+}
+
+.flashcards-screen {
+  width: min(1180px, calc(100% - 48px));
+  height: calc(100dvh - 76px - env(safe-area-inset-top, 0px));
+  min-height: 0;
+  justify-content: stretch;
+  padding: 14px 0 18px;
+}
+
+.flashcards-screen .activity-heading {
+  flex: 0 0 auto;
+  margin-bottom: 12px;
+}
+
+.flashcards-card {
+  min-height: 0;
+  flex: 1;
+  padding: clamp(20px, 4vh, 48px);
+  border-radius: 14px;
+  background: var(--surface);
+  box-shadow: none;
+}
+
+.flashcards-stage {
+  min-height: 0;
+  flex: 1;
+  font-size: clamp(160px, 28vw, 360px);
+  color: var(--text);
+  text-shadow: none;
+}
+
+.flashcards-stage.urdu-stage {
+  font-size: clamp(132px, 23vw, 286px);
+}
+
+.flashcards-pause {
+  width: 46px;
+  min-height: 46px;
+  border-radius: 11px;
+}
+
+.memory-screen {
+  width: min(1000px, calc(100% - 40px));
+  --memory-board-size: min(840px, calc(100vw - 48px), calc(100dvh - 188px));
+  --memory-base: color-mix(in srgb, var(--surface) 86%, #71899b);
+  --memory-accent: var(--muted);
+  --memory-lit: color-mix(in srgb, var(--accent) 72%, white);
+  --memory-correct: color-mix(in srgb, var(--lime) 78%, white);
+  --memory-wrong: #f27486;
+}
+
+.memory-board-frame {
+  border-radius: 20px;
+  padding: clamp(8px, 1vw, 13px);
+}
+
+.memory-hud-row {
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.memory-level,
+.memory-lives {
+  min-height: 42px;
+  align-items: center;
+  border-radius: 10px;
+}
+
+.memory-lives {
+  padding-inline: 12px;
+}
+
+.memory-level,
+.memory-lives,
+.memory-sound-button,
+.tetris-pill,
+.tetris-next {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+}
+
+.memory-level strong {
+  color: var(--lime);
+}
+
+.memory-tile {
+  border: 1px solid color-mix(in srgb, var(--border) 72%, var(--accent));
+  border-radius: 9px;
+  background: linear-gradient(145deg, color-mix(in srgb, var(--surface) 80%, white), var(--surface));
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.1), 0 4px 9px rgba(13, 31, 48, 0.1);
+}
+
+.memory-tile.is-lit {
+  border-color: color-mix(in srgb, var(--accent) 40%, white);
+  background: linear-gradient(145deg, color-mix(in srgb, var(--accent) 32%, white), var(--accent));
+  box-shadow: 0 0 18px color-mix(in srgb, var(--accent) 22%, transparent), inset 0 1px white;
+}
+
+.memory-tile.is-correct {
+  border-color: color-mix(in srgb, var(--lime) 40%, white);
+  background: linear-gradient(145deg, color-mix(in srgb, var(--lime) 22%, white), var(--lime));
+  box-shadow: 0 0 16px color-mix(in srgb, var(--lime) 18%, transparent), inset 0 1px white;
+}
+
+.memory-tile.is-wrong {
+  border-color: #ed8390;
+  background: linear-gradient(145deg, #f5a5ae, #da6070);
+}
+
+.memory-actions .primary-button {
+  border-color: color-mix(in srgb, var(--lime) 58%, white);
+  background: linear-gradient(140deg, color-mix(in srgb, var(--lime) 24%, white), var(--lime));
+  color: var(--lime-ink);
+}
+
+.tetris-stage {
+  border-radius: 20px;
+  gap: 16px;
+  padding: 12px;
+}
+
+.tetris-panel {
+  width: clamp(150px, 17vw, 190px);
+  justify-content: center;
+  gap: 12px;
+  padding: 10px;
+  border-left: 1px solid var(--border);
+}
+
+.tetris-pills {
+  gap: 8px;
+}
+
+.tetris-pill {
+  min-height: 58px;
+  justify-content: center;
+  padding: 9px 12px;
+  border-radius: 10px;
+}
+
+.tetris-next {
+  padding: 10px;
+}
+
+.tetris-board {
+  border: 1px solid color-mix(in srgb, var(--accent) 42%, var(--border));
+  border-radius: 10px;
+  background: var(--canvas-bg);
+  box-shadow: 0 0 20px color-mix(in srgb, var(--accent) 8%, transparent);
+}
+
+.tetris-pill-score {
+  border-color: color-mix(in srgb, var(--lime) 28%, var(--border));
+  background: color-mix(in srgb, var(--lime) 8%, var(--surface));
+}
+
+.tetris-pill-level {
+  border-color: color-mix(in srgb, var(--accent) 30%, var(--border));
+  background: color-mix(in srgb, var(--accent) 8%, var(--surface));
+}
+
+.tetris-pill-lines {
+  background: color-mix(in srgb, var(--surface) 86%, var(--muted));
+}
+
+.tetris-pill-score strong {
+  color: var(--lime);
+}
+
+.tetris-pill-level strong {
+  color: var(--accent);
+}
+
+.tetris-next {
+  border-radius: 12px;
+}
+
+.tetris-next canvas {
+  border: 1px solid var(--border);
+  background: var(--canvas-bg);
+}
+
+.tetris-control {
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  background: var(--control);
+  color: var(--text);
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.1), 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.tetris-control:not(:disabled):hover {
+  border-color: color-mix(in srgb, var(--accent) 52%, var(--border));
+  background: var(--control-hover);
+}
+
+.tetris-drop-control,
+.tetris-drop-control:not(:disabled):hover {
+  border-color: color-mix(in srgb, var(--lime) 54%, var(--border));
+  background: linear-gradient(140deg, color-mix(in srgb, var(--lime) 20%, white), var(--lime));
+  color: var(--lime-ink);
+}
+
+.settings-dialog {
+  width: min(540px, calc(100% - 32px));
+  max-height: min(90dvh, 760px);
+  border: 1px solid var(--glass-border);
+  border-radius: 16px;
+  background: var(--surface);
+  color: var(--text);
+  outline: 0;
+  box-shadow: var(--panel-shadow), 0 24px 60px rgba(0, 0, 0, 0.2);
+}
+
+.settings-dialog::backdrop {
+  background: var(--overlay);
+  backdrop-filter: none;
+}
+
+.settings-form {
+  gap: 18px;
+  padding: clamp(20px, 4vw, 30px);
+}
+
+.dialog-heading {
+  margin-bottom: 2px;
+}
+
+.dialog-heading h2,
+.settings-form>h2 {
+  font-size: clamp(22px, 4vw, 27px);
+  line-height: 1.2;
+}
+
+.setting-field {
+  gap: 8px;
+}
+
+.setting-field select,
+.setting-field input {
+  min-height: 46px;
+}
+
+.dialog-actions {
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 4px;
+}
+
+.dialog-actions button {
+  min-height: 44px;
+}
+
+.setting-field,
+.setting-field>span,
+.settings-form h2 {
+  color: var(--text);
+}
+
+.setting-field select,
+.setting-field input {
+  border-color: var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--text);
+}
+
+.settings-note,
+.setting-field small {
+  color: var(--muted);
+}
+
+.app-error {
+  border-color: rgba(207, 75, 95, 0.4);
+  background: color-mix(in srgb, #d2465c 12%, var(--surface));
+  color: color-mix(in srgb, #ef7180 72%, var(--text));
+}
+
+
+/* Home screen */
+.home-screen {
+  width: min(1240px, calc(100% - 48px));
+  height: auto;
+  min-height: calc(100dvh - 76px);
+  padding: clamp(24px, 4vh, 44px) 0;
+  justify-content: center;
+  gap: 24px;
+}
+
+.activity-heading {
+  margin-bottom: 0;
+}
+
+.activity-grid {
+  flex: initial;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(180px, 1fr));
+  gap: clamp(14px, 2vw, 22px);
+}
+
+.activity-card,
+.activity-card:nth-child(n + 4) {
+  grid-column: auto;
+  min-width: 0;
+  min-height: 180px;
+  padding: clamp(17px, 2vw, 24px);
+  border-radius: 16px;
+}
+
+.activity-card::before {
+  left: 20px;
+  width: 38px;
+}
+
+.card-index {
+  font-size: 11px;
+}
+
+.card-title {
+  font-size: clamp(16px, 1.5vw, 19px);
+  line-height: 1.35;
+}
+
+/* Tablets */
+@media (max-width: 900px) {
+  .home-screen {
+    width: calc(100% - 36px);
+    padding-block: 28px;
+    gap: 20px;
+  }
+
+  .activity-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(3, minmax(145px, 1fr));
+    gap: 14px;
+  }
+
+  .activity-card,
+  .activity-card:nth-child(n + 4) {
+    min-height: 145px;
+  }
+}
+
+/* Phones */
+@media (max-width: 560px) {
+  .topbar {
+    width: calc(100% - 24px);
+    height: calc(64px + env(safe-area-inset-top, 0px));
+  }
+
+  .topbar-tools {
+    gap: 7px;
+  }
+
+  .parent-button {
+    min-height: 40px;
+    padding: 7px 10px;
+    font-size: 12px;
+  }
+
+  .home-screen {
+    width: calc(100% - 28px);
+    min-height: calc(100dvh - 64px - env(safe-area-inset-top, 0px));
+    height: auto;
+    padding: 22px 0 calc(24px + env(safe-area-inset-bottom, 0px));
+    justify-content: flex-start;
+    gap: 20px;
+  }
+
+  .activity-heading {
+    margin-bottom: 0;
+  }
+
+  .activity-heading h1 {
+    font-size: clamp(24px, 7vw, 30px);
+    line-height: 1.15;
+  }
+
+  .activity-grid {
+    flex: none;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(3, minmax(126px, auto));
+    gap: 11px;
+  }
+
+  .activity-card,
+  .activity-card:nth-child(n + 4) {
+    display: grid;
+    grid-template-rows: auto 1fr;
+    align-items: stretch;
+    justify-content: stretch;
+    min-width: 0;
+    min-height: 126px;
+    padding: 15px;
+    border-radius: 13px;
+  }
+
+  .activity-card::before {
+    top: 0;
+    left: 15px;
+    width: 30px;
+    height: 2px;
+    transform: none;
+  }
+
+  .activity-card::after {
+    content: none;
+  }
+
+  .card-index {
+    display: block;
+    margin-top: 2px;
+    font-size: 10px;
+  }
+
+  .card-copy {
+    align-self: end;
+    min-width: 0;
+  }
+
+  .card-title {
+    font-size: 16px;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+  }
+
+  /* Other screens */
+  .flashcards-screen {
+    width: calc(100% - 24px);
+    height: calc(100dvh - 64px - env(safe-area-inset-top, 0px));
+    padding: 10px 0 calc(12px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .flashcards-card {
+    padding: 14px 12px;
+  }
+
+  .flashcards-stage {
+    font-size: clamp(130px, 36vw, 250px);
+  }
+
+  .flashcards-stage.urdu-stage {
+    font-size: clamp(108px, 29vw, 200px);
+  }
+
+  .memory-screen {
+    width: calc(100% - 20px);
+    --memory-board-size: min(680px, calc(100vw - 36px), calc(100dvh - 172px));
+  }
+
+  .memory-hud-row {
+    gap: 6px;
+  }
+
+  .dashboard-screen {
+    width: calc(100% - 28px);
+    padding-top: 18px;
+    min-height: calc(100dvh - 64px);
+  }
+
+  .dashboard-heading {
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+
+  .dashboard-heading h1 {
+    font-size: 23px;
+  }
+
+  .backup-card {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    padding: 18px;
+  }
+
+  .backup-actions {
+    grid-template-columns: 1fr;
+    gap: 9px;
+  }
+
+  .backup-actions .secondary-button {
+    min-height: 48px;
+    text-align: left;
+  }
+
+  .settings-form {
+    gap: 15px;
+  }
+
+  .dialog-actions {
+    justify-content: stretch;
+  }
+
+  .dialog-actions button {
+    flex: 1 1 auto;
+  }
+
+  .tetris-stage {
+    gap: 8px;
+    padding: 6px;
+  }
+
+  .tetris-panel {
+    width: 88px;
+    gap: 6px;
+    padding: 0 0 0 6px;
+  }
+
+  .tetris-pill {
+    min-height: 48px;
+    padding: 5px 7px;
+  }
+
+  .tetris-next {
+    padding: 6px 4px;
+  }
+}
+
+/* Very small phones */
+@media (max-width: 360px) {
+  .home-screen {
+    width: calc(100% - 22px);
+    gap: 16px;
+  }
+
+  .activity-grid {
+    gap: 9px;
+    grid-template-rows: repeat(3, minmax(116px, auto));
+  }
+
+  .activity-card,
+  .activity-card:nth-child(n + 4) {
+    min-height: 116px;
+    padding: 12px;
+  }
+
+  .activity-card::before {
+    left: 12px;
+  }
+
+  .card-title {
+    font-size: 15px;
+  }
+}
+
+/* Short screens and landscape phones */
+@media (max-height: 600px) {
+  .home-screen {
+    min-height: auto;
+    padding-block: 16px;
+  }
+
+  .activity-grid {
+    grid-template-rows: repeat(3, minmax(105px, auto));
+  }
+
+  .activity-card,
+  .activity-card:nth-child(n + 4) {
+    min-height: 105px;
+  }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .activity-card {
+    transition: none;
+  }
+}

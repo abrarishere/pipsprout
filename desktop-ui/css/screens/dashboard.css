@@ -1,0 +1,69 @@
+.dashboard-screen {
+  width: min(1050px, calc(100% - 40px));
+  min-height: calc(100vh - 106px);
+  padding: 24px 0 42px;
+}
+
+.dashboard-card {
+  min-width: 0;
+  padding: 18px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface);
+}
+
+.card-caption {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.dashboard-card h2 {
+  margin: 0;
+  font-size: 19px;
+}
+
+.dashboard-card .card-caption {
+  margin: 4px 0 12px;
+  line-height: 1.45;
+}
+
+.backup-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.backup-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.backup-actions .secondary-button {
+  min-height: 38px;
+  padding: 7px 12px;
+  font-size: 13px;
+}
+
+.backup-card h2 {
+  margin-bottom: 4px;
+}
+
+.backup-card .card-caption {
+  margin: 0;
+}
+
+@media (max-width: 560px) {
+  .dashboard-screen {
+    width: calc(100% - 24px);
+  }
+
+  .dashboard-card {
+    padding: 14px;
+  }
+
+  .backup-card {
+    align-items: start;
+    flex-direction: column;
+  }
+}

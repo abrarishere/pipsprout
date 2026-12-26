@@ -1,0 +1,15 @@
+export const state = {
+  activeActivity: null,
+  settings: null,
+  busy: false,
+  busyDepth: 0,
+  buttonStatesBeforeBusy: null,
+  flashcardTimerId: null,
+  flashcardDeadline: 0,
+  flashcardRemainingMs: 0,
+  flashcardValues: [],
+  flashcardIndex: 0,
+  flashcardsPaused: false,
+  flashcardsWasRunning: false,
+  flashcardsWasVisible: false,
+};

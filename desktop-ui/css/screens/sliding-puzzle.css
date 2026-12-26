@@ -1,0 +1,199 @@
+.sliding-puzzle-screen {
+  display: flex;
+  width: min(920px, calc(100% - 36px));
+  height: calc(100dvh - 76px - env(safe-area-inset-top, 0px));
+  min-height: 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 10px 0 calc(16px + env(safe-area-inset-bottom, 0px));
+}
+
+.sliding-puzzle-heading {
+  width: 100%;
+  grid-template-columns: 1fr auto;
+  gap: 12px;
+}
+
+.sliding-puzzle-options {
+  display: flex;
+  grid-column: 2;
+  align-items: center;
+  justify-self: end;
+  gap: 8px;
+}
+
+.sliding-puzzle-size {
+  min-height: 40px;
+  padding: 6px 10px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--control);
+  color: var(--text);
+  font: inherit;
+  font-size: 13px;
+}
+
+.sliding-puzzle-options #sliding-puzzle-shuffle {
+  min-height: 40px;
+  padding: 7px 14px;
+  border-radius: 10px;
+  font-size: 13px;
+}
+
+.sliding-puzzle-hud {
+  display: flex;
+  width: min(720px, calc(100vw - 40px));
+  min-height: 42px;
+  align-items: center;
+  gap: clamp(20px, 4vw, 48px);
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.sliding-puzzle-stat {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.sliding-puzzle-stat strong {
+  min-width: 2ch;
+  color: var(--accent);
+  font: 700 20px / 1 "Cascadia Code", "Consolas", monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.sliding-puzzle-status {
+  margin-left: auto;
+  color: var(--lime);
+  font-weight: 750;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.sliding-puzzle-frame {
+  display: grid;
+  width: min(760px, calc(100vw - 40px), calc(100dvh - 190px));
+  aspect-ratio: 1;
+  place-items: center;
+  padding: clamp(8px, 1.2vw, 14px);
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+  background: var(--panel);
+  box-shadow: var(--panel-shadow);
+}
+
+.sliding-puzzle-board {
+  position: relative;
+  display: grid;
+  width: 100%;
+  height: 100%;
+  grid-template-columns: repeat(var(--puzzle-size, 4), minmax(0, 1fr));
+  grid-template-rows: repeat(var(--puzzle-size, 4), minmax(0, 1fr));
+  gap: clamp(5px, 1vw, 10px);
+  padding: clamp(5px, 1vw, 10px);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--page) 78%, var(--surface));
+}
+
+.sliding-puzzle-tile {
+  display: grid;
+  min-width: 0;
+  min-height: 0;
+  place-items: center;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: clamp(7px, 1.2vw, 12px);
+  background: var(--surface);
+  color: var(--text);
+  font: 700 clamp(20px, 4.5vw, 42px) / 1 "Cascadia Code", "Consolas", monospace;
+  font-variant-numeric: tabular-nums;
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.08), 0 3px 8px rgba(0, 0, 0, 0.1);
+  cursor: pointer;
+}
+
+.sliding-puzzle-tile.is-movable {
+  border-color: color-mix(in srgb, var(--accent) 48%, var(--border));
+  color: var(--accent);
+}
+
+/* Gestures and motion (the animations themselves live in slidingPuzzle.js) */
+.sliding-puzzle-board {
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.sliding-puzzle-tile {
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.sliding-puzzle-tile.is-home {
+  border-bottom: 3px solid var(--lime);
+}
+
+.sliding-puzzle-tile.is-dragging {
+  position: relative;
+  z-index: 2;
+}
+
+.sliding-puzzle-trail {
+  border: 2px solid var(--accent);
+  border-radius: clamp(7px, 1.2vw, 12px);
+  pointer-events: none;
+}
+
+.sliding-puzzle-tile:hover {
+  background: color-mix(in srgb, var(--surface) 90%, var(--accent));
+}
+
+.sliding-puzzle-tile:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+@media (max-width: 560px) {
+  .sliding-puzzle-screen {
+    width: calc(100% - 24px);
+    height: calc(100dvh - 68px - env(safe-area-inset-top, 0px));
+    gap: 8px;
+    padding-top: 8px;
+  }
+
+  .sliding-puzzle-heading {
+    grid-template-columns: 1fr auto;
+    gap: 5px;
+  }
+
+  .sliding-puzzle-options {
+    gap: 5px;
+  }
+
+  .sliding-puzzle-size {
+    min-height: 36px;
+    padding: 4px 6px;
+    font-size: 12px;
+  }
+
+  .sliding-puzzle-options #sliding-puzzle-shuffle {
+    min-height: 36px;
+    padding: 5px 8px;
+    font-size: 12px;
+  }
+
+  .sliding-puzzle-hud {
+    width: min(100%, calc(100vw - 28px));
+    min-height: 36px;
+  }
+
+  .sliding-puzzle-frame {
+    width: min(calc(100vw - 28px), calc(100dvh - 182px));
+    padding: 7px;
+    border-radius: 13px;
+  }
+}

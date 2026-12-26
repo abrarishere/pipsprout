@@ -1,0 +1,25 @@
+# Dependencies and build output
+node_modules/
+desktop-ui/dist/
+src-tauri/target/
+src-tauri/gen/
+src-tauri/binaries/
+release/
+
+*.apk
+*.aab
+*.idsig
+
+# Signing keys and secrets
+*.jks
+*.keystore
+.env
+.env.*
+
+# Local clutter
+_to_delete/
+*.log
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

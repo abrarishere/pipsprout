@@ -1,0 +1,168 @@
+.icon-button,
+.home-button,
+.secondary-button,
+.primary-button,
+.close-button {
+  border: 0;
+  cursor: pointer;
+}
+
+.secondary-button,
+.primary-button {
+  min-height: 50px;
+  padding: 10px 22px;
+  border-radius: 16px;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.secondary-button {
+  background: var(--button-soft);
+  color: var(--text);
+}
+
+.app-error {
+  width: min(920px, calc(100% - 40px));
+  margin: 0 auto 10px;
+  padding: 10px 14px;
+  border: 1px solid var(--danger-border);
+  border-radius: 12px;
+  background: var(--danger-bg);
+  color: var(--danger-text);
+  font-size: 13px;
+}
+
+.flashcards-settings {
+  align-self: center;
+  width: 34px;
+  height: 34px;
+  margin-top: 10px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  font-size: 17px;
+}
+
+.flashcards-settings:hover {
+  background: var(--surface);
+  color: var(--text);
+}
+
+.primary-button {
+  background: var(--accent);
+  color: #fff;
+}
+
+.primary-button:hover {
+  background: var(--accent-dark);
+}
+
+.primary-button span {
+  margin-left: 5px;
+}
+
+.settings-dialog {
+  width: min(560px, calc(100% - 28px));
+  max-height: min(92vh, 760px);
+  padding: 0;
+  overflow: auto;
+  border: 0;
+  border-radius: 26px;
+  background: var(--surface);
+  color: var(--text);
+  outline: 1px solid var(--border);
+}
+
+.settings-dialog::backdrop {
+  background: var(--overlay);
+  backdrop-filter: blur(2px);
+}
+
+.settings-form {
+  display: grid;
+  gap: 14px;
+  padding: 26px;
+}
+
+.dialog-heading {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+
+.dialog-heading h2 {
+  margin: 0;
+  font-size: 25px;
+}
+
+.close-button {
+  width: 38px;
+  height: 38px;
+  border-radius: 13px;
+  background: var(--button-soft);
+  font-size: 25px;
+  line-height: 1;
+}
+
+.setting-field {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.setting-field > span {
+  color: var(--text);
+  font-size: 14px;
+}
+
+.setting-field select,
+.setting-field input {
+  width: 100%;
+  min-height: 42px;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 14px;
+}
+
+.setting-field small {
+  color: var(--muted);
+}
+
+.range-fields {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.range-fields input {
+  width: 110px;
+}
+
+.settings-note {
+  margin: 2px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+@media (max-width: 560px) {
+  .settings-form {
+    padding: 20px;
+  }
+}

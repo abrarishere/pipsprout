@@ -1,0 +1,12 @@
+/* Keep interface motion quiet and consistent across devices. */
+*,
+*::before,
+*::after {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}
+
+.settings-dialog::backdrop {
+  backdrop-filter: none !important;
+}

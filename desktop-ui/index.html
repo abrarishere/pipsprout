@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#fff9f0">
+    <meta name="description" content="An offline learning app with flashcards, visual memory, and games.">
+    <title>Pipsprout</title>
+    <script>
+    // Apply the saved/system theme before first paint to avoid a light flash.
+    try {
+      var t = localStorage.getItem("pipsprout-theme");
+      if (t !== "light" && t !== "dark") t = "dark";
+      if (t === "dark") document.documentElement.dataset.theme = "dark";
+    } catch (e) {}
+    </script>
+    <script type="module" src="/js/main.js"></script>
+  </head>
+
+  <body>
+    <div class="app-shell">
+      <header class="topbar" data-tauri-drag-region>
+        <a class="brand" id="home-link" href="#" aria-label="Pipsprout home">
+          <span>Pipsprout</span>
+        </a>
+        <div class="topbar-tools">
+          <button class="icon-button parent-button" id="dashboard-button" type="button" aria-label="Parent Zone" title="Parent Zone">
+            <span aria-hidden="true">▥</span><span class="topbar-button-label">Parent Zone</span>
+          </button>
+        </div>
+        <div class="window-controls" id="window-controls" role="group" aria-label="Window controls" hidden>
+          <button class="window-control" id="window-minimize" type="button" aria-label="Minimize window" title="Minimize">−</button>
+          <button class="window-control" id="window-maximize" type="button" aria-label="Maximize window" title="Maximize">□</button>
+          <button class="window-control window-control-close" id="window-close" type="button" aria-label="Close window" title="Close">×</button>
+        </div>
+      </header>
+
+      <div class="app-error" id="app-error" role="alert" hidden></div>
+
+      <main>
+        <section class="screen home-screen" id="home-screen" aria-label="Choose an activity">
+          <div class="activity-grid">
+            <button class="activity-card card-letters" data-flashcard-activity="letters" type="button">
+              <span class="card-index" aria-hidden="true">01 / LEARN</span><span class="card-copy"><span class="card-title">Letter flashcards</span></span>
+            </button>
+            <button class="activity-card card-numbers" data-flashcard-activity="numbers" type="button">
+              <span class="card-index" aria-hidden="true">02 / LEARN</span><span class="card-copy"><span class="card-title">Number flashcards</span></span>
+            </button>
+            <button class="activity-card card-urdu" data-flashcard-activity="urdu" type="button">
+              <span class="card-index" aria-hidden="true">03 / LEARN</span><span class="card-copy"><span class="card-title">Urdu letters</span></span>
+            </button>
+            <button class="activity-card card-memory" data-memory-game type="button">
+              <span class="card-index" aria-hidden="true">04 / RECALL</span><span class="card-copy"><span class="card-title">Memory tiles</span></span>
+            </button>
+            <button class="activity-card card-tetris" data-tetris-game type="button">
+              <span class="card-index" aria-hidden="true">05 / PUZZLE</span><span class="card-copy"><span class="card-title">Falling Blocks</span></span>
+            </button>
+            <button class="activity-card card-puzzle" data-sliding-puzzle type="button">
+              <span class="card-index" aria-hidden="true">06 / PUZZLE</span><span class="card-copy"><span class="card-title">Slide puzzle</span></span>
+            </button>
+          </div>
+        </section>
+
+        <section class="screen flashcards-screen" id="flashcards-screen" hidden aria-labelledby="flashcards-title">
+          <div class="activity-heading">
+            <button class="home-button" id="flashcards-home" type="button">Home</button>
+            <div>
+              <h1 class="visually-hidden" id="flashcards-title">Letter flashcards</h1>
+            </div>
+            <span class="heading-spacer"></span>
+          </div>
+          <div class="flashcards-card">
+            <div class="flashcards-stage" id="flashcards-stage" aria-live="polite" aria-atomic="true">A</div>
+            <div class="flashcards-controls">
+              <button class="secondary-button flashcards-pause" id="flashcards-pause" type="button" aria-label="Pause flashcards" aria-pressed="false">
+                <span aria-hidden="true">Ⅱ</span>
+              </button>
+            </div>
+          </div>
+          <button
+            class="flashcards-settings"
+            id="flashcards-settings-open"
+            data-open-settings
+            type="button"
+            aria-label="Parent flashcard settings"
+            title="Parent settings"
+          >
+            <span aria-hidden="true">⚙</span>
+          </button>
+        </section>
+
+        <section class="screen memory-screen" id="memory-screen" hidden>
+          <div class="activity-heading">
+            <button class="home-button" id="memory-home" type="button">Home</button>
+
+            <div class="memory-actions">
+              <p class="memory-result" id="memory-result"></p>
+              <button class="primary-button" id="memory-restart" type="button" hidden>Play again</button>
+            </div>
+          </div>
+          <div class="memory-hud-row">
+            <p class="memory-level">Level <strong id="memory-level">1</strong></p>
+            <button class="secondary-button memory-sound-button" id="memory-sound" type="button">Sound: On</button>
+            <div class="memory-lives" id="memory-lives">
+              <span class="memory-life">♥</span>
+              <span class="memory-life">♥</span>
+              <span class="memory-life">♥</span>
+            </div>
+          </div>
+          <div class="memory-board-frame" id="memory-board-frame" data-phase="watch">
+            <div class="memory-grid" id="memory-grid"></div>
+          </div>
+        </section>
+
+        <section class="screen tetris-screen" id="tetris-screen" hidden aria-label="Falling Blocks">
+          <div class="activity-heading">
+            <button class="home-button" id="tetris-home" type="button">Home</button>
+            <div class="tetris-header-actions">
+              <button class="secondary-button tetris-sound" id="tetris-sound" type="button">♫ On</button>
+              <button class="secondary-button tetris-toggle" id="tetris-toggle" type="button" aria-label="Pause Falling Blocks">Ⅱ</button>
+            </div>
+          </div>
+
+          <div class="tetris-stage">
+            <canvas class="tetris-board" id="tetris-board" width="300" height="600" tabindex="0" role="img" aria-label="Falling block game board"></canvas>
+
+            <aside class="tetris-panel" aria-label="Game progress">
+              <div class="tetris-pills">
+                <div class="tetris-pill tetris-pill-score">
+                  <span>Score</span>
+                  <strong id="tetris-score">0</strong>
+                </div>
+                <div class="tetris-pill tetris-pill-level">
+                  <span>Level</span>
+                  <strong id="tetris-level">1</strong>
+                </div>
+                <div class="tetris-pill tetris-pill-lines">
+                  <span>Lines</span>
+                  <strong id="tetris-lines">0</strong>
+                </div>
+              </div>
+              <div class="tetris-next">
+                <span>Next</span>
+                <canvas id="tetris-next" width="120" height="120" aria-label="Next block"></canvas>
+              </div>
+            </aside>
+          </div>
+
+          <div class="tetris-touch-controls">
+            <button class="tetris-control" type="button" data-tetris-action="left">←</button>
+            <button class="tetris-control" type="button" data-tetris-action="down">↓</button>
+            <button class="tetris-control" type="button" data-tetris-action="rotate">↻</button>
+            <button class="tetris-control tetris-drop-control" type="button" data-tetris-action="drop">Drop</button>
+            <button class="tetris-control" type="button" data-tetris-action="right">→</button>
+          </div>
+        </section>
+
+        <section class="screen sliding-puzzle-screen" id="sliding-puzzle-screen" hidden aria-label="Sliding puzzle">
+          <div class="activity-heading sliding-puzzle-heading">
+            <button class="home-button" id="sliding-puzzle-home" type="button">Home</button>
+            <div class="sliding-puzzle-options">
+              <label class="visually-hidden" for="sliding-puzzle-size">Board size</label>
+              <select class="sliding-puzzle-size" id="sliding-puzzle-size" aria-label="Board size">
+                <option value="3">3 × 3</option>
+                <option value="4" selected>4 × 4</option>
+                <option value="5">5 × 5</option>
+              </select>
+              <button class="secondary-button" id="sliding-puzzle-shuffle" type="button">Shuffle</button>
+            </div>
+          </div>
+          <div class="sliding-puzzle-hud">
+            <div class="sliding-puzzle-stat"><span>Moves</span><strong id="sliding-puzzle-moves">0</strong></div>
+            <div class="sliding-puzzle-stat"><span>Time</span><strong id="sliding-puzzle-time">0:00</strong></div>
+            <span class="sliding-puzzle-status" id="sliding-puzzle-status" aria-live="polite"></span>
+          </div>
+          <div class="sliding-puzzle-frame">
+            <div class="sliding-puzzle-board" id="sliding-puzzle-board" role="group" aria-label="Sliding puzzle board"></div>
+          </div>
+        </section>
+
+        <section class="screen dashboard-screen" id="dashboard-screen" hidden aria-labelledby="dashboard-title">
+          <div class="dashboard-heading">
+            <button class="home-button" id="dashboard-home" type="button">Home</button>
+            <div>
+              <h1 id="dashboard-title">Parent Zone</h1>
+            </div>
+          </div>
+
+          <article class="dashboard-card backup-card">
+            <div>
+              <h2>App settings</h2>
+              <p class="card-caption">Appearance, play timer and parent PIN.</p>
+            </div>
+            <div class="backup-actions">
+              <button class="secondary-button" id="theme-button" type="button" aria-pressed="false">
+                <span aria-hidden="true">☾</span> <span class="topbar-button-label">Dark mode</span>
+              </button>
+              <button class="secondary-button" id="screen-time-button" type="button">Screen time &amp; lock</button>
+            </div>
+          </article>
+        </section>
+      </main>
+    </div>
+
+    <dialog class="settings-dialog parent-pin-dialog" id="parent-pin-dialog" aria-labelledby="parent-pin-title">
+      <form class="settings-form" id="parent-pin-form">
+        <div class="dialog-heading">
+          <div>
+            <p class="eyebrow">Parent access</p>
+            <h2 id="parent-pin-title">Set a parent PIN</h2>
+          </div>
+        </div>
+        <label class="setting-field"><span id="parent-pin-label">Choose a 4–8 digit PIN</span><input
+            id="parent-pin-input"
+            type="password"
+            inputmode="numeric"
+            pattern="[0-9]{4,8}"
+            minlength="4"
+            maxlength="8"
+            autocomplete="off"
+            required
+          ></label>
+        <p class="settings-note" id="parent-pin-message" role="status">This PIN protects the Parent Zone and unlocks the app after a timer.</p>
+        <div class="dialog-actions">
+          <button class="secondary-button" type="button" id="parent-pin-cancel">Cancel</button>
+          <button class="primary-button" type="submit" id="parent-pin-submit">Save PIN</button>
+        </div>
+      </form>
+    </dialog>
+    <dialog class="settings-dialog lock-dialog" id="app-lock-dialog" aria-labelledby="app-lock-title">
+      <form class="settings-form" id="app-unlock-form">
+        <div class="lock-mark" aria-hidden="true">LOCKED</div>
+        <p class="eyebrow">Play time is paused</p>
+        <h2 id="app-lock-title">Ask a parent to unlock</h2>
+        <label class="setting-field"><span>Parent PIN</span><input
+            id="app-unlock-input"
+            type="password"
+            inputmode="numeric"
+            pattern="[0-9]{4,8}"
+            minlength="4"
+            maxlength="8"
+            autocomplete="off"
+            required
+          ></label>
+        <p class="settings-note" id="app-unlock-message" role="status">Enter the parent PIN to keep playing.</p>
+        <div class="dialog-actions"><button class="primary-button" type="submit">Unlock app</button></div>
+      </form>
+    </dialog>
+    <dialog class="settings-dialog" id="screen-time-dialog" aria-labelledby="screen-time-title">
+      <form class="settings-form" id="screen-time-form">
+        <div class="dialog-heading">
+          <div>
+            <p class="eyebrow">For parents</p>
+            <h2 id="screen-time-title">Screen time &amp; lock</h2>
+          </div>
+          <button class="close-button" id="screen-time-close" type="button" aria-label="Close settings">×</button>
+        </div>
+        <label class="setting-field"><span>Lock after</span><select id="screen-time-limit">
+            <option value="0">No timer</option>
+            <option value="15">15 minutes</option>
+            <option value="30">30 minutes</option>
+            <option value="45">45 minutes</option>
+            <option value="60">1 hour</option>
+            <option value="90">1 hour 30 minutes</option>
+          </select><small>When time is up, the whole app pauses until a parent enters the PIN.</small></label>
+        <label class="setting-field"><span>Change parent PIN <small>(leave blank to keep current PIN)</small></span><input
+            id="screen-time-pin"
+            type="password"
+            inputmode="numeric"
+            pattern="[0-9]{4,8}"
+            minlength="4"
+            maxlength="8"
+            autocomplete="new-password"
+          ></label>
+        <p class="settings-note" id="screen-time-message" role="status"></p>
+        <div class="dialog-actions">
+          <button class="secondary-button" id="screen-time-cancel" type="button">Cancel</button>
+          <button class="secondary-button" id="lock-now-button" type="button">Lock now</button>
+          <button class="primary-button" type="submit">Save controls</button>
+        </div>
+      </form>
+    </dialog>
+    <dialog class="settings-dialog" id="settings-dialog" aria-labelledby="settings-title">
+      <form class="settings-form" id="settings-form">
+        <div class="dialog-heading">
+          <div>
+            <p class="eyebrow">For parents</p>
+            <h2 id="settings-title">Flashcard settings</h2>
+          </div>
+          <button class="close-button" id="settings-close" type="button" aria-label="Close settings">×</button>
+        </div>
+        <label class="setting-field"><span id="range-label">Letter range</span>
+          <div class="range-fields">
+            <input id="range-start" type="number" min="1" max="26" aria-label="Range start"><span>to</span><input
+              id="range-end"
+              type="number"
+              min="1"
+              max="26"
+              aria-label="Range end"
+            >
+          </div><small id="range-hint">1 is A, 26 is Z</small>
+        </label>
+        <label class="setting-field"><span>Seconds per card</span><input id="setting-interval" type="number" min="0.1" max="5" step="0.1" required><small>0.1
+            to 5 seconds</small></label>
+        <label class="setting-field"><span>Card order</span><select id="setting-mode">
+            <option value="random">Shuffled</option>
+            <option value="sequential">In order</option>
+          </select></label>
+        <p class="settings-note" id="settings-message">Settings are saved separately for each activity.</p>
+        <div class="dialog-actions">
+          <button class="secondary-button" id="settings-cancel" type="button">Cancel</button>
+          <button class="primary-button" type="submit">Save settings</button>
+        </div>
+      </form>
+    </dialog>
+  </body>
+</html>

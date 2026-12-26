@@ -1,0 +1,230 @@
+.app-shell {
+  display: flex;
+  min-height: 100vh;
+  flex-direction: column;
+}
+
+.topbar {
+  display: flex;
+  width: min(1120px, calc(100% - 48px));
+  height: calc(76px + env(safe-area-inset-top, 0px));
+  align-items: center;
+  justify-content: space-between;
+  margin: 0 auto;
+}
+
+.window-controls {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: 12px;
+  padding-left: 12px;
+  border-left: 1px solid var(--border);
+}
+
+.window-controls[hidden] {
+  display: none;
+}
+
+.window-control {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+  font-family: "Segoe UI Symbol", sans-serif;
+  font-size: 17px;
+  line-height: 1;
+}
+
+.window-control:hover {
+  background: var(--border);
+}
+
+.window-control-close:hover {
+  background: #d65b57;
+  color: #fff;
+}
+
+.window-control:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 1px;
+}
+
+.brand {
+  color: var(--text);
+  font-size: 19px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.topbar-tools {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.parent-button {
+  display: inline-flex;
+  min-height: 42px;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.parent-button span:first-child {
+  font-size: 17px;
+}
+
+.parent-button:disabled,
+.home-button:disabled {
+  cursor: wait;
+  opacity: 0.6;
+}
+
+.activity-heading,
+.dashboard-heading {
+  display: grid;
+  grid-template-columns: 1fr 2fr 1fr;
+  align-items: center;
+}
+
+.home-button {
+  justify-self: start;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.home-button span {
+  margin-right: 5px;
+  font-size: 17px;
+}
+
+.heading-spacer {
+  display: block;
+}
+
+.dashboard-heading {
+  margin-bottom: 12px;
+}
+
+.dashboard-heading > div {
+  text-align: center;
+}
+
+.dashboard-heading h1,
+.activity-heading h1 {
+  margin: 0;
+  font-size: clamp(26px, 4vw, 36px);
+  line-height: 1.2;
+}
+
+.activity-heading > div {
+  grid-column: 2;
+}
+
+.activity-heading h1,
+.activity-heading .eyebrow {
+  text-align: center;
+}
+
+@media (max-width: 760px) {
+  .topbar-tools {
+    gap: 6px;
+  }
+
+  .window-controls {
+    gap: 2px;
+    margin-left: 6px;
+    padding-left: 6px;
+  }
+
+  .window-control {
+    width: 30px;
+    height: 32px;
+  }
+}
+
+@media (max-width: 560px) {
+  .topbar {
+    width: calc(100% - 24px);
+    height: calc(64px + env(safe-area-inset-top, 0px));
+  }
+
+  .brand {
+    gap: 7px;
+    font-size: 16px;
+  }
+
+  .topbar-tools {
+    gap: 5px;
+  }
+
+  .parent-button {
+    gap: 4px;
+    min-height: 38px;
+    padding: 6px 8px;
+    font-size: 12px;
+  }
+
+  .activity-heading {
+    grid-template-columns: 76px 1fr 76px;
+  }
+
+  .activity-heading > div {
+    grid-column: 2;
+  }
+
+  .home-button {
+    padding: 9px;
+    font-size: 13px;
+  }
+
+  .dashboard-heading {
+    grid-template-columns: 74px minmax(0, 1fr) auto;
+  }
+
+  .dashboard-heading .home-button {
+    padding: 8px;
+  }
+
+}
+
+@media (max-width: 380px) {
+  .topbar {
+    width: calc(100% - 16px);
+  }
+
+  .brand {
+    gap: 5px;
+    font-size: 14px;
+  }
+
+  .topbar-tools {
+    gap: 3px;
+  }
+
+  .parent-button {
+    justify-content: center;
+    padding: 6px 7px;
+  }
+
+  .topbar-button-label {
+    display: none;
+  }
+}
